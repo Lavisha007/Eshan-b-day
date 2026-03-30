@@ -1,0 +1,172 @@
+@font-face {
+  font-family: 'Bright Sunshine';
+  src: url('/bright-sunshine.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+:root {
+  --font-elegant: 'Playfair Display', serif;
+  --font-display: 'Bright Sunshine', 'Permanent Marker', cursive;
+  --text-color: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-elegant);
+  background-color: #000;
+  color: var(--text-color);
+}
+
+#app-wrapper {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-image: url('./bg.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0; 
+  pointer-events: none;
+  transition: opacity 2s ease;
+}
+
+body.authorized #app-wrapper {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Vercel Login Styles */
+#login-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: #000; display: flex; justify-content: center; align-items: center;
+  z-index: 1000; font-family: 'Inter', sans-serif; transition: opacity 0.5s ease;
+}
+
+.login-modal {
+  width: 100%; max-width: 400px; background: #0a0a0a; border: 1px solid #333;
+  border-radius: 8px; padding: 32px; display: flex; flex-direction: column;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+}
+
+/* Logo circle removed per user request */
+
+.login-modal h3 { font-size: 1.5rem; font-weight: 600; margin-bottom: 8px; color: #fff; }
+.login-modal p { font-size: 0.875rem; color: #888; margin-bottom: 24px; }
+.login-modal label { font-size: 0.875rem; color: #888; display: block; margin-bottom: 8px; font-weight: 500; }
+.login-modal input {
+  width: 100%; background: #000; border: 1px solid #333; border-radius: 6px;
+  padding: 10px 12px; color: #fff; font-size: 1rem; font-family: 'Inter', sans-serif;
+  outline: none; transition: border-color 0.2s; margin-bottom: 24px;
+}
+.login-modal input:focus { border-color: #888; }
+.login-modal input.error { border-color: #e00; }
+.login-modal button {
+  width: 100%; background: #fff; color: #000; border: none; border-radius: 6px;
+  padding: 12px; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: background 0.2s;
+}
+.login-modal button:hover { background: #ccc; }
+.login-modal .error-message { color: #e00; font-size: 0.875rem; margin-top: -16px; margin-bottom: 24px; display: none; }
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: brightness(0.85);
+  z-index: 1; 
+}
+
+/* Ensure the background wrappers are completely removed/hidden to avoid double-stacking if they exist in HTML */
+.background-wrapper, .background {
+  display: none !important;
+}
+
+.content {
+  position: absolute;
+  top: 0; 
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px;
+  z-index: 10; /* Important: above overlay */
+}
+
+h2 {
+  font-size: 2.2rem;
+  font-weight: 400;
+  font-style: italic;
+  margin-bottom: 30px;
+  line-height: 1.4;
+  opacity: 0;
+  transform: translateY(20px);
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.main-greeting {
+  margin-top: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+.main-greeting h1 {
+  font-family: 'Great Vibes', cursive;
+  font-weight: 400;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+  margin: 0;
+  padding: 0;
+  opacity: 1;
+  transform: scale(1);
+}
+
+.main-greeting .one-line {
+  color: #ffffff;
+  font-size: clamp(3rem, 7vw, 8rem); 
+  white-space: nowrap;
+}
+
+.main-greeting .pink-name {
+  color: #bd7383; 
+  font-size: clamp(4rem, 8vw, 9.5rem); 
+  margin-top: -30px; 
+  margin-left: 0;
+}
+
+/* Animations */
+@keyframes slideUpFade {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes burstIn {
+  0% { opacity: 0; transform: scale(0.8); }
+  40% { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Sequential Triggers for the text elements strictly binded to authorized */
+body.authorized .sequence-1 { animation: slideUpFade 2s ease-out 1.5s forwards; }
+body.authorized .sequence-2 { animation: slideUpFade 2s ease-out 4.5s forwards; }
+body.authorized .sequence-3 { animation: burstIn 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) 8s forwards; }
+
+@media (max-width: 768px) {
+  h2 { font-size: 1.6rem; }
+  h1 { font-size: 2.5rem; margin-top: 30px;}
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Eshan!</title>
+  <!-- We will use 'Playfair Display' for elegance, and 'Permanent Marker' as fallback for Bright Sunshine -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+  <!-- Vercel-Themed Login Overlay -->
+  <div id="login-overlay">
+    <div class="login-modal">
+      <h3>Authentication Required</h3>
+      <p>You already know it Pretty boy 🫠.</p>
+      <form id="password-form">
+        <label for="password-input">Password</label>
+        <input type="password" id="password-input" placeholder="Password" autocomplete="off" />
+        <button type="submit">Proceed</button>
+      </form>
+      <p id="error-msg" class="error-message">Invalid password</p>
+    </div>
+  </div>
+
+  <div id="app-wrapper">
+    <div class="overlay"></div>
+    <div class="content">
+      <h2 class="sequence-1">Someone I love was born today!</h2>
+      <h2 class="sequence-2">I wish you a happy and healthy 20th birthday my sushi.</h2>
+
+      <div class="main-greeting sequence-3">
+        <h1 class="one-line">Happiest Birthday</h1>
+        <h1 class="pink-name">Eshan</h1>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/main.js"></script>
+</body>
+
+</html>
